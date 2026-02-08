@@ -1,0 +1,371 @@
+﻿Chapter 29
+
+QVM × Kaspa
+Temporal Anchor & Time-Structure Compatibility Analysis
+
+Karel Cápek
+
+Abstract
+This chapter evaluates Kaspa as a temporal anchoring substrate within
+the Quantum Virtual Machine architecture of the Quansistor Field
+Computing stack. Kaspa is not treated as an execution venue and is
+not granted semantic authority over computation. Its role is strictly
+constrained to providing high-frequency, externally observable time-
+structure signals to which replayable QVM artifacts may be bound.
+The analysis adopts the QFC principle that execution, acceptance, and
+ordering must remain decoupled. QVM validity is defined by operator
+semantics, deterministic replay, and independent verification; temporal
+substrates may contribute commitments and auditable ordering evidence,
+but they must not participate in defining correctness. Accordingly, Kaspa
+is examined as a DAG-based system capable of exposing a partial order
+over events without enforcing a single linear block sequence.
+The chapter defines explicit non-dependencies required for compatibil-
+ity: QVM correctness must not rely on Kaspa consensus narratives,
+total ordering guarantees, or probabilistic finality claims. Kaspa-derived
+signals are interpreted only as publication and anchoring evidence. Accep-
+tance remains exclusively a function of replay-consistent traces, contract-
+constrained execution, and verifier agreement under SMRK observation.
+
+Within these constraints, the chapter specifies how Kaspa can be safely used to bind step
+identifiers, traces, and spectral fingerprints to a high-resolution temporal fabric. This improves
+auditability and ambiguity resistance for multichain execution while preserving execution-field
+neutrality and preventing semantic coupling between time-structure and computation.
+
+1 Chain Reality Check: What Kaspa Actually Is
+Kaspa is a proof-of-work blockchain implementing a blockDAG rather than a linear blockchain.
+Blocks are produced at high frequency and coexist in a directed acyclic graph, with ordering
+determined by the GHOSTDAG protocol rather than by a single canonical chain.
+From a QVM perspective, the key properties are:
+
+• absence of a single total block order,
+• extremely high block frequency,
+• probabilistic, non-instantaneous convergence of ordering,
+• explicit exposure of partial order relations between blocks.
+
+
+
+Kaspa does not offer deterministic finality in the classical sense. Instead, it offers a continuously
+refining ordering structure over time. This makes Kaspa unsuitable as a truth oracle, but highly
+interesting as a temporal signal substrate.
+
+2 What QVM Must Not Depend On (Kaspa Non-Dependencies)
+This section is normative.
+
+2.1 No Dependence on Total Ordering
+QVM semantics must not depend on any linear ordering derived from Kaspa. The blockDAG
+does not define a unique global sequence, and any attempt to impose one would introduce
+ambiguity and replay fragility.
+
+2.2 No Dependence on Probabilistic Finality
+Kaspa does not provide deterministic finality. QVM acceptance must not wait for, or depend on,
+Kaspa convergence properties.
+Anchors published on Kaspa are evidence of temporal existence, not correctness.
+
+2.3 No Dependence on Consensus Weight
+Block blue score, chain weight, or similar consensus metrics must not participate in QVM
+semantics or acceptance predicates.
+
+2.4 Implication for QVM-ISA
+QVM-ISA must not include:
+
+• instructions that block on Kaspa “confirmation”,
+• instructions that assume linear time derived from DAG order,
+• instructions that treat Kaspa inclusion as correctness.
+
+3 What QVM Can Safely Extract from Kaspa
+Kaspa provides a unique asset: dense temporal structure without enforced linearity.
+
+3.1 High-Resolution Temporal Anchoring
+Kaspa can be used to anchor QVM artifacts:
+
+• StepID,
+• TraceID,
+• FingerprintID,
+• Policy activation events,
+
+650
+
+
+
+into a high-frequency temporal fabric that is difficult to censor or backdate.
+These anchors provide:
+
+• evidence that an artifact existed before a given DAG region,
+• resistance to timestamp manipulation,
+• fine-grained temporal locality signals.
+
+3.2 Partial Order as a Feature, Not a Bug
+Kaspa’s DAG structure allows QVM to reason about:
+
+• temporal precedence without total order,
+• concurrency without forced serialization,
+• causality bounds without execution coupling.
+
+This aligns with QVM’s execution-field model, where steps may be concurrent and ordering is
+derived from explicit dependencies, not from a global clock.
+
+3.3 Anti-Ambiguity Anchoring
+By anchoring multiple QVM steps close in DAG time, Kaspa can reduce ambiguity in post hoc
+audit without enforcing sequence semantics.
+Kaspa anchors answer the question:
+
+“Did this artifact exist before that artifact?”
+
+not:
+
+“Which artifact is semantically earlier?”
+
+4 Role Mapping: Kaspa Inside the QVM Field
+Kaspa plays a purely auxiliary but powerful role.
+
+4.1 Primary Role
+• Temporal Anchor Substrate: binding QVM artifacts to a dense, censorship-resistant
+
+temporal structure.
+
+4.2 Explicitly Forbidden Roles
+• Execution Venue: forbidden.
+• Truth Oracle: forbidden.
+• Global Scheduler: forbidden.
+
+Kaspa must remain optional. QVM must continue to function if Kaspa is unavailable, with
+reduced temporal resolution only.
+
+651
+
+
+
+5 Failure Containment: Kaspa Failure Does Not Affect Accep-
+tance
+
+5.1 Kaspa Unavailability
+If Kaspa becomes unavailable:
+
+• anchoring is deferred or rerouted,
+• acceptance proceeds via SMRK replay,
+• audit records remain valid via trace availability.
+
+5.2 DAG Reordering and Convergence
+Changes in DAG ordering over time do not invalidate anchors. Anchors are interpreted as
+existence proofs, not ordering proofs.
+
+5.3 Censorship Resistance
+Kaspa’s high block frequency and DAG structure provide strong resistance to selective delay.
+However, censorship must still be treated as an operational failure, not a semantic event.
+
+6 QVM-ISA Interaction Surface with Kaspa
+
+6.1 Permitted Instruction Class
+• OP_ANCHOR_TEMPORAL: publish a commitment binding
+
+H(StepID ∥ TraceID ∥ FingerprintID)
+
+into the Kaspa DAG.
+
+The instruction returns a receipt reference only.
+
+6.2 Forbidden Instruction Classes
+• waiting for Kaspa confirmations,
+• querying DAG order as semantic input,
+• branching execution based on Kaspa state.
+
+6.3 Interpretation Rule
+Kaspa anchors are interpreted only as:
+
+“This commitment existed no later than this region of the DAG.”
+
+No stronger statement is permitted.
+
+652
+
+
+
+7 Verdict
+Kaspa is an exceptionally strong fit for QVM as a temporal anchoring substrate.
+Kaspa contributes:
+
+• dense, censorship-resistant temporal structure,
+• non-linear ordering compatible with concurrent execution,
+• anchoring without semantic coupling.
+
+Kaspa must not be used as:
+
+• a source of correctness,
+• a linear clock,
+• a sequencing authority.
+
+When treated as a time-structure substrate rather than a blockchain VM, Kaspa strengthens
+QVM’s auditability and ambiguity resistance without compromising its core design laws.
+
+653
+
+
+
+Appendix A
+
+Kaspa → QVM Temporal Patterns (DAG Region Interpretation)
+This appendix defines how QVM interprets Kaspa anchors in a blockDAG environment. The goal
+is to use Kaspa as a temporal existence substrate and anti-ambiguity fabric without importing
+Kaspa ordering as semantic time.
+The guiding rule is:
+
+Kaspa anchors prove existence in a DAG region, not semantic order. QVM order is
+defined by trace dependencies, not by the DAG.
+
+A.1 Terminology
+We use:
+
+• D : the Kaspa DAG.
+• b : a Kaspa block (a DAG vertex).
+• b ≺ b′ : “b is in the past of b′” (there exists a directed path from b to b′).
+• b ∥ b′ : b and b′ are concurrent (neither is in the past of the other).
+• Anchor(x) : a published commitment payload for QVM artifact x.
+• Reg(b) : a DAG region around block b (defined below).
+
+A QVM anchor payload is:
+
+A := H(StepID ∥ TraceID ∥ FingerprintID ∥ PolicyID).
+
+A.2 The Only Allowed Statement
+When a QVM anchor payload A is published and observed in Kaspa, the only allowed interpreta-
+tion is:
+
+“A existed no later than the observation of its embedding within the DAG.”
+
+No claims of semantic ordering, correctness, or finality are permitted.
+
+A.3 Defining a DAG Region
+Because the DAG does not define a single canonical linear time, QVM uses regions rather than
+heights.
+A DAG region Reg(b) centered at a block b is defined by:
+
+• a past window depth parameter kp,
+• a future window depth parameter kf ,
+
+654
+
+
+
+• and a selection rule (e.g., “all blocks within kp steps in the past of b”).
+
+One minimal region definition is:
+
+Reg(b; kp) := {u ∈ D | u ≺ b and dist(u, b) ≤ kp} ∪ {b}.
+
+Regions are used to express temporal locality and to reduce ambiguity when anchors are observed
+at different times by different observers.
+
+A.4 Pattern 1: Single Anchor as Existence Proof
+
+Pattern: publish A once.
+QVM meaning: A existed by the time it was embedded in the observed region.
+This is the minimal use of Kaspa anchoring:
+
+• no reliance on confirmations,
+• no reliance on block ordering,
+• no reliance on a unique time coordinate.
+
+A.5 Pattern 2: Dual-Anchor (Bracket) for Stronger Temporal Bounds
+
+Pattern: publish the same anchor payload A twice, separated in time.
+Let A be observed in regions Reg(b1) and later Reg(b2).
+This yields a temporal bracket:
+
+• A existed no later than Reg(b1) (early bound),
+• and is still observable by Reg(b2) (persistence evidence).
+
+Dual-anchor bracketing strengthens audit confidence without introducing ordering semantics.
+
+A.6 Pattern 3: Batch Anchoring for Step Set Locality
+
+Pattern: anchor a batch commitment for a set of steps executed within a short operational
+window.
+Define:
+
+B := H(A1 ∥A2 ∥ · · · ∥An),
+
+where each Ai binds StepID/TraceID/FingerprintID for step i.
+Publish B into Kaspa.
+QVM meaning:
+
+• the whole set {Ai} existed no later than the DAG region containing B,
+• batch anchoring provides compact temporal binding for many steps.
+
+This is recommended for throughput and reduced anchoring overhead.
+
+655
+
+
+
+A.7 Pattern 4: Precedence Without Total Order (Causality Confirmation)
+QVM defines semantic order via trace dependency edges.
+Kaspa may be used only to confirm compatibility of a claimed semantic order with temporal
+existence signals.
+Let QVM claims that step X precedes step Y semantically because Y depends on a commitment
+produced by X.
+Let anchors AX and AY be observed in Kaspa.
+Allowed statements:
+
+• If AX is observed in a region strictly earlier than AY (under an observer’s local region
+ordering), this is supporting evidence for the plausibility of the dependency timeline.
+
+• If AY appears in a region that seems earlier than AX , this is a warning signal of publication
+delay, observation skew, or potential inconsistency in anchoring workflow.
+
+Forbidden statement:
+
+• “Kaspa proves X happened before Y semantically.” (forbidden)
+
+Kaspa can support audits; it cannot define causality.
+
+A.8 Pattern 5: Anchor as Anti-Backdating Signal
+Kaspa anchoring is useful against backdating attempts.
+If an adversary claims a trace existed at time t but cannot produce a Kaspa region embedding
+consistent with that claim, the audit flags the claim as weakly supported.
+Importantly, absence of Kaspa anchors does not invalidate truth; it reduces temporal evidence
+strength.
+
+A.9 Pattern 6: Multi-Observer Region Reconciliation
+Different observers may see different parts of the DAG at different times. Therefore, QVM treats
+DAG region observation as an object:
+
+Obs(A) := (AnchorPayload = A,RegionRef = Reg(b),ObserverID, tlocal).
+
+Multiple observations for the same anchor payload are reconciled by:
+
+• verifying payload integrity (hash match),
+• comparing region refs under the partial order relation ≺ when possible,
+• storing the set of observations as audit evidence.
+
+No single observer narrative is authoritative.
+
+A.10 Pattern 7: Degraded Temporal Mode
+If Kaspa is unavailable, QVM enters degraded temporal mode:
+
+656
+
+
+
+• anchors are deferred or redirected to alternate temporal channels,
+• StepID/TraceID/FingerprintID remain valid through commitments alone,
+• audits rely on SMRK verification and alternate publication records.
+
+Kaspa strengthens temporal evidence but must not be required for correctness.
+
+A.11 Recommended Parameterization (Prototype Guidance)
+Prototype N1.0 should choose region window parameters explicitly, e.g.:
+
+• kp as a small past depth sufficient to avoid observation skew,
+• optional dual-anchor bracket spacing for high-value steps,
+• batch sizes tuned to throughput while preserving audit granularity.
+
+These are operational choices and must not affect replay semantics.
+
+A.12 Normative Appendix Requirements
+1. Kaspa anchors must be interpreted only as existence-in-region evidence.
+2. No QVM semantic order may be derived from Kaspa ordering.
+3. Batch anchoring must bind individual anchors by commitment.
+4. Multi-observer reconciliation must store observations as audit evidence.
+5. Kaspa unavailability must reduce temporal evidence only, not correctness.
+
+657
